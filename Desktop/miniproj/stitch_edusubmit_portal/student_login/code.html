@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduSubmit | Student Login</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#b4c5ff",
+                    "primary-fixed": "#dbe1ff",
+                    "surface": "#faf8ff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#c3c6d7",
+                    "primary-container": "#2563eb",
+                    "on-secondary-container": "#626567",
+                    "inverse-surface": "#2e3039",
+                    "tertiary-fixed": "#d3e4fe",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-secondary-fixed": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#0053db",
+                    "inverse-on-surface": "#f0f0fb",
+                    "on-tertiary-container": "#e9f0ff",
+                    "tertiary": "#46566c",
+                    "surface-bright": "#faf8ff",
+                    "secondary-fixed": "#e0e3e5",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#e0e3e5",
+                    "on-surface-variant": "#434655",
+                    "surface-dim": "#d9d9e5",
+                    "surface-container": "#ededf9",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-high": "#e7e7f3",
+                    "primary": "#004ac6",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-background": "#191b23",
+                    "inverse-primary": "#b4c5ff",
+                    "secondary-fixed-dim": "#c4c7c9",
+                    "on-surface": "#191b23",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f3f3fe",
+                    "secondary": "#5c5f61",
+                    "outline": "#737686",
+                    "on-secondary-fixed-variant": "#444749",
+                    "surface-variant": "#e1e2ed",
+                    "error-container": "#ffdad6",
+                    "background": "#faf8ff",
+                    "surface-container-highest": "#e1e2ed",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#eeefff",
+                    "tertiary-container": "#5e6e85",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "margin-safe": "20px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-md": ["Poppins"],
+                    "label-md": ["Poppins"],
+                    "headline-lg": ["Poppins"],
+                    "body-lg": ["Poppins"],
+                    "headline-lg-mobile": ["Poppins"],
+                    "headline-md": ["Poppins"],
+                    "title-lg": ["Poppins"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "26px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Poppins', sans-serif; background-color: #faf8ff; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col items-center justify-center p-gutter relative overflow-hidden">
+<!-- Atmospheric Background Decoration -->
+<div class="absolute -top-[10%] -right-[5%] w-96 h-96 bg-primary-fixed-dim/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-[10%] -left-[5%] w-96 h-96 bg-tertiary-fixed/30 rounded-full blur-3xl"></div>
+<!-- Main Login Canvas -->
+<main class="w-full max-w-[420px] z-10">
+<!-- Logo and Header -->
+<div class="flex flex-col items-center mb-xl text-center">
+<div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center shadow-lg mb-md transform -rotate-3 hover:rotate-0 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-[32px]">school</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-xs">EduSubmit</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Secure Academic Portal</p>
+</div>
+<!-- Login Card -->
+<div class="glass-card rounded-xl border border-outline-variant/30 shadow-sm p-lg md:p-xl">
+<div class="mb-lg">
+<h2 class="font-title-lg text-title-lg text-on-surface">Student Login</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Enter your credentials to access your courses.</p>
+</div>
+<!-- Form -->
+<form action="../student_dashboard/code.html" class="space-y-md" method="GET">
+<!-- ID/Email Input -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block ml-xs" for="student_id">Student ID or Email</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">person</span>
+<input class="w-full pl-xl pr-md py-md bg-surface-container-low border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none font-body-md text-on-surface transition-all" id="student_id" name="student_id" placeholder="e.g. 2024-001" type="text"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-xs">
+<div class="flex justify-between items-center px-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary hover:underline decoration-2 underline-offset-4" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full pl-xl pr-md py-md bg-surface-container-low border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none font-body-md text-on-surface transition-all" id="password" name="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Login Button -->
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-body-lg py-md rounded-lg shadow-md hover:shadow-lg active:scale-95 transition-all duration-150 mt-sm flex items-center justify-center gap-sm" type="submit">
+<span>Login</span>
+<span class="material-symbols-outlined">login</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="relative flex items-center my-xl">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-md font-label-md text-label-md text-on-surface-variant">OR</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Social Login -->
+<button class="w-full flex items-center justify-center gap-md py-md px-lg border border-outline-variant rounded-lg font-label-md text-on-surface hover:bg-surface-container-high active:scale-[0.98] transition-all">
+<img class="w-5 h-5" data-alt="A clean and professional vector illustration of the Google logo with its characteristic multi-color palette of red, yellow, green, and blue, presented on a transparent background with soft studio lighting to fit a modern academic web interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ-jLIrx8vixZVqzuidmVKJO03bEytkZgfE6AwwayqHU2p08yR5OUg4VcC7A6MxfldXvZXngHvITZp9eBLgD1kFpMQdoCZyAXWts2cE_cljn24Z0xUAAHs6_GiqJjM72CAhCa0S4uO4HH2yBhNKFri5w-f96hU86GfqjCwKu2O7uExJrA06RxLHHyqxGYBZrGp-E0HOQ4qt4KgsHiGwWNGfpXMj-n53wchyO_553gXJw5iGz4NV8UUcMzJLbgUKYenyvmobHLSZ9ez"/>
+<span>Login with Google</span>
+</button>
+</div>
+<!-- Footer Actions -->
+<div class="mt-xl text-center space-y-sm">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Having trouble logging in?
+            </p>
+<a class="inline-flex items-center gap-xs font-label-md text-label-md text-primary hover:text-primary-fixed-dim transition-colors px-md py-sm rounded-full bg-primary/5 border border-primary/10" href="#">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+<span>Contact Admin</span>
+</a>
+</div>
+</main>
+<!-- Support Image Decoration (Optional Desktop) -->
+<div class="hidden lg:block absolute right-xl bottom-xl w-64 h-64 opacity-20 pointer-events-none">
+<img class="w-full h-full object-contain" data-alt="A high-quality 3D render of a minimalist student workspace. The scene features a sleek laptop, a small green succulent plant, and a neat stack of textbooks on a white desk against a soft light-blue background. The lighting is diffused and airy, creating a calm and focused atmosphere that complements a light-mode educational platform's aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4x25Zugf1ALhvoihrW0xWcCO0-bHHnz4fctXRicCNg5KG9GEDSOM0Kt-ua9s2u3hIb_Jg_WoujrwWnLR7wswX95rhAEtZsmfliYGYTtRRt_ehSP6RVwzqS0HAm2TM9X2Zfm6UcfMGDc-K_CXcJ6Fi2edZ-0koIYeEPn_8gbWYce-Y1b8hYQjbE1wh-233KJxq5LCAppDOnasIVkNBiGNLOXAhlJT-4pfi7bmXV7vVxUslqoDih5zJiDv7HZFQ3HNSndy3dz7EIqum"/>
+</div>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('button, a').forEach(elem => {
+            elem.addEventListener('click', (e) => {
+                const ripple = document.createElement('div');
+                ripple.classList.add('ripple');
+                // Logic for adding a visual feedback effect can go here
+            });
+        });
+
+        // Toggle Password visibility
+        const togglePass = document.querySelector('button .material-symbols-outlined[content="visibility"]');
+        if(togglePass) {
+            togglePass.parentElement.addEventListener('click', function() {
+                const input = document.getElementById('password');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.querySelector('span').innerText = 'visibility_off';
+                } else {
+                    input.type = 'password';
+                    this.querySelector('span').innerText = 'visibility';
+                }
+            });
+        }
+    </script>
+</body></html>

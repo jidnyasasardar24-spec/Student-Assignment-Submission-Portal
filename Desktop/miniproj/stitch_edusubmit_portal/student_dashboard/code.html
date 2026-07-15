@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduSubmit - Student Dashboard</title>
+<!-- Google Fonts: Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b4c5ff",
+                        "primary-fixed": "#dbe1ff",
+                        "surface": "#faf8ff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "primary-container": "#2563eb",
+                        "on-secondary-container": "#626567",
+                        "inverse-surface": "#2e3039",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-secondary-fixed": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#0053db",
+                        "inverse-on-surface": "#f0f0fb",
+                        "on-tertiary-container": "#e9f0ff",
+                        "tertiary": "#46566c",
+                        "surface-bright": "#faf8ff",
+                        "secondary-fixed": "#e0e3e5",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#e0e3e5",
+                        "on-surface-variant": "#434655",
+                        "surface-dim": "#d9d9e5",
+                        "surface-container": "#ededf9",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-high": "#e7e7f3",
+                        "primary": "#004ac6",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-background": "#191b23",
+                        "inverse-primary": "#b4c5ff",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "on-surface": "#191b23",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f3fe",
+                        "secondary": "#5c5f61",
+                        "outline": "#737686",
+                        "on-secondary-fixed-variant": "#444749",
+                        "surface-variant": "#e1e2ed",
+                        "error-container": "#ffdad6",
+                        "background": "#faf8ff",
+                        "surface-container-highest": "#e1e2ed",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-container": "#5e6e85",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "margin-safe": "20px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Poppins"],
+                        "label-md": ["Poppins"],
+                        "headline-lg": ["Poppins"],
+                        "body-lg": ["Poppins"],
+                        "headline-lg-mobile": ["Poppins"],
+                        "headline-md": ["Poppins"],
+                        "title-lg": ["Poppins"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-md": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                        "title-lg": ["18px", {"lineHeight": "26px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Poppins', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-gutter py-md bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl shadow-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a young college student with a friendly smile, set against a soft blue gradient background. The lighting is high-key and clean, emphasizing a modern academic aesthetic. The image uses a shallow depth of field to focus on the student's face, reflecting the organized and focused atmosphere of the EduSubmit brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-QVfPPg2KjBgWQd_i7GA1HH4Oeq7Oibtsrtw4zqrPaiFO8jfeoXPIQfdyyByFrINxUM3wbms3B5RX_1oWCgAJEVsTptIUnZfLn2IY3IqOzbDvhlQDBcNC5cPRysnrhbihSBqq39ChCkmzhucn9MixpurMInixZJJItTvSvu50qyVYiDVfVfaXQ-dGa7vbNEUgMzW0yoclDoqzA5wQ5NY6kmALaePW1nHkok-klTnK4mVw67WnrVwOA48-uQsYyL4fQZyfk6rTkp3C"/>
+</div>
+<div class="flex flex-col">
+<span class="text-title-lg font-title-lg font-bold text-primary">EduSubmit</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary" data-icon="search">search</span>
+</button>
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors relative active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</header>
+<main class="px-margin-safe space-y-xl mt-md">
+<!-- Welcome Card -->
+<section class="relative overflow-hidden rounded-xl p-lg bg-gradient-to-br from-primary-container to-primary shadow-xl">
+
+<div class="relative z-10 flex flex-col gap-xs">
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-primary-container">Welcome back, Alex!</h1>
+<p class="text-body-md font-body-md text-on-primary-container/80">You have 4 assignments due this week. Stay ahead of the curve!</p>
+<div class="mt-md">
+<button class="bg-white text-primary px-lg py-sm rounded-full font-label-md text-label-md hover:bg-surface-variant transition-colors shadow-sm" onclick="window.location.href='../view_assignments/code.html'">
+                        View Schedule
+                    </button>
+</div>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-2 gap-md">
+<div class="glass-card p-md rounded-xl flex flex-col justify-between h-32 shadow-sm">
+<span class="material-symbols-outlined text-primary-container text-[28px]" data-icon="assignment_late" style="font-variation-settings: 'FILL' 1;">assignment_late</span>
+<div>
+<h3 class="text-label-md font-label-md text-on-surface-variant">Pending</h3>
+<p class="text-headline-md font-headline-md text-primary">04</p>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl flex flex-col justify-between h-32 shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-[28px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<h3 class="text-label-md font-label-md text-on-surface-variant">Completed</h3>
+<p class="text-headline-md font-headline-md text-tertiary">28</p>
+</div>
+</div>
+<div class="glass-card col-span-2 p-md rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex flex-col">
+<h3 class="text-label-md font-label-md text-on-surface-variant">Current GPA</h3>
+<p class="text-headline-md font-headline-md text-primary">3.85 <span class="text-label-md font-normal text-on-surface-variant">/ 4.0</span></p>
+</div>
+<div class="w-16 h-16 relative flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-primary-container" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="35" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-label-md font-bold text-primary">96%</span>
+</div>
+</div>
+</section>
+<!-- Upcoming Deadlines -->
+<section class="space-y-md">
+<div class="flex justify-between items-center">
+<h2 class="text-title-lg font-title-lg text-on-surface">Upcoming Deadlines</h2>
+<button class="text-primary font-label-md text-label-md" onclick="window.location.href='../view_assignments/code.html'">See All</button>
+</div>
+<div class="flex overflow-x-auto gap-md scrollbar-hide pb-2 -mx-margin-safe px-margin-safe">
+<!-- Deadline Card 1 -->
+<div class="min-w-[280px] bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-md shadow-sm space-y-sm flex-shrink-0">
+<div class="flex justify-between items-start">
+<span class="bg-error-container text-on-error-container text-label-md font-label-md px-sm py-xs rounded-full">Due in 2h</span>
+<span class="material-symbols-outlined text-outline" data-icon="more_vert">more_vert</span>
+</div>
+<div>
+<h4 class="text-title-lg font-title-lg text-on-surface leading-tight">Advanced Calculus: Fourier Analysis</h4>
+<p class="text-body-md font-body-md text-on-surface-variant">Mathematics 402</p>
+</div>
+<div class="pt-sm flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-primary-fixed-dim border border-white"></div>
+<div class="w-6 h-6 rounded-full bg-secondary-fixed-dim border border-white"></div>
+</div>
+<button class="bg-primary text-on-primary px-md py-1.5 rounded-full text-label-md font-label-md active:scale-95 transition-transform" onclick="window.location.href='../assignment_details/code.html'">Submit</button>
+</div>
+</div>
+<!-- Deadline Card 2 -->
+<div class="min-w-[280px] bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-md shadow-sm space-y-sm flex-shrink-0">
+<div class="flex justify-between items-start">
+<span class="bg-surface-container-highest text-on-surface-variant text-label-md font-label-md px-sm py-xs rounded-full">Due tomorrow</span>
+<span class="material-symbols-outlined text-outline" data-icon="more_vert">more_vert</span>
+</div>
+<div>
+<h4 class="text-title-lg font-title-lg text-on-surface leading-tight">Quantum Mechanics Final Project</h4>
+<p class="text-body-md font-body-md text-on-surface-variant">Physics 301</p>
+</div>
+<div class="pt-sm flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed-dim border border-white"></div>
+</div>
+<button class="border border-primary text-primary px-md py-1.5 rounded-full text-label-md font-label-md active:scale-95 transition-transform" onclick="window.location.href='../assignment_details/code.html'">Details</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity -->
+<section class="space-y-md">
+<h2 class="text-title-lg font-title-lg text-on-surface">Recent Activity</h2>
+<div class="space-y-lg relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-surface-container-highest">
+<!-- Activity Item 1 -->
+<div class="relative pl-xl">
+<div class="absolute left-0 top-1 w-6 h-6 bg-primary-container rounded-full border-4 border-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white" data-icon="grade" style="font-variation-settings: 'FILL' 1;">grade</span>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between items-baseline">
+<span class="text-body-lg font-body-lg text-on-surface">Math assignment graded</span>
+<span class="text-label-md font-label-md text-outline">10m ago</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Differential Equations - Score: 95/100</p>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="relative pl-xl">
+<div class="absolute left-0 top-1 w-6 h-6 bg-tertiary-container rounded-full border-4 border-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white" data-icon="assignment" style="font-variation-settings: 'FILL' 1;">assignment</span>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between items-baseline">
+<span class="text-body-lg font-body-lg text-on-surface">New Physics assignment</span>
+<span class="text-label-md font-label-md text-outline">2h ago</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Electromagnetism Lab Report #4</p>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="relative pl-xl">
+<div class="absolute left-0 top-1 w-6 h-6 bg-secondary rounded-full border-4 border-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white" data-icon="chat" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between items-baseline">
+<span class="text-body-lg font-body-lg text-on-surface">New comment on English essay</span>
+<span class="text-label-md font-label-md text-outline">5h ago</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Prof. Smith: "Great analysis of the motifs..."</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe-margin bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-4 py-1.5 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<!-- Tasks -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high rounded-xl transition-colors" href="../view_assignments/code.html">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="text-label-md font-label-md">Tasks</span>
+</a>
+<!-- Alerts -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="text-label-md font-label-md">Alerts</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple touch interaction for scroll cards
+        const scrollContainer = document.querySelector('.scrollbar-hide');
+        if (scrollContainer) {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            scrollContainer.addEventListener('mousedown', (e) => {
+                isDown = true;
+                startX = e.pageX - scrollContainer.offsetLeft;
+                scrollLeft = scrollContainer.scrollLeft;
+            });
+            scrollContainer.addEventListener('mouseleave', () => isDown = false);
+            scrollContainer.addEventListener('mouseup', () => isDown = false);
+            scrollContainer.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - scrollContainer.offsetLeft;
+                const walk = (x - startX) * 2;
+                scrollContainer.scrollLeft = scrollLeft - walk;
+            });
+        }
+    </script>
+</body></html>

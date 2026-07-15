@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduSubmit - File Upload</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f0f0fb",
+                    "surface-container-low": "#f3f3fe",
+                    "surface": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-secondary-fixed-variant": "#444749",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "outline": "#737686",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#0053db",
+                    "surface-container-highest": "#e1e2ed",
+                    "primary-fixed": "#dbe1ff",
+                    "on-secondary-container": "#626567",
+                    "tertiary": "#46566c",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "secondary": "#5c5f61",
+                    "on-primary-fixed": "#00174b",
+                    "background": "#faf8ff",
+                    "on-secondary-fixed": "#191c1e",
+                    "surface-container": "#ededf9",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#e7e7f3",
+                    "inverse-surface": "#2e3039",
+                    "on-background": "#191b23",
+                    "surface-dim": "#d9d9e5",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#e9f0ff",
+                    "inverse-primary": "#b4c5ff",
+                    "secondary-fixed-dim": "#c4c7c9",
+                    "secondary-container": "#e0e3e5",
+                    "on-primary-container": "#eeefff",
+                    "secondary-fixed": "#e0e3e5",
+                    "on-surface": "#191b23",
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "tertiary-fixed": "#d3e4fe",
+                    "tertiary-container": "#5e6e85",
+                    "surface-variant": "#e1e2ed",
+                    "primary-container": "#2563eb",
+                    "primary": "#004ac6",
+                    "on-surface-variant": "#434655",
+                    "outline-variant": "#c3c6d7",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#b7c8e1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "margin-safe": "20px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Poppins"],
+                    "headline-md": ["Poppins"],
+                    "label-md": ["Poppins"],
+                    "title-lg": ["Poppins"],
+                    "body-md": ["Poppins"],
+                    "body-lg": ["Poppins"],
+                    "headline-lg": ["Poppins"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "title-lg": ["18px", {"lineHeight": "26px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Poppins', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .drag-over {
+            border-color: #2563EB !important;
+            background-color: #EFF6FF !important;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-gutter py-md bg-surface/80 backdrop-blur-xl shadow-sm">
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined p-sm hover:bg-primary/10 rounded-full transition-colors text-on-surface-variant" onclick="window.location.href='../assignment_details/code.html'">arrow_back</button>
+<h1 class="text-title-lg font-title-lg font-bold text-primary">EduSubmit</h1>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined p-sm hover:bg-primary/10 rounded-full transition-colors text-on-surface-variant">search</span>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold text-xs">AJ</div>
+</div>
+</header>
+<main class="flex-grow px-margin-safe py-xl max-w-2xl mx-auto w-full">
+<!-- Breadcrumbs & Title -->
+<div class="mb-xl">
+<nav class="flex items-center gap-xs text-label-md font-label-md text-on-surface-variant mb-sm">
+<span>Courses</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>CS101</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Assignment 4</span>
+</nav>
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile md:text-headline-lg md:font-headline-lg text-on-surface">Data Structures Final</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-xs">Due: Oct 24, 2023 • 11:59 PM</p>
+</div>
+<!-- Progress Indicator (Task Level) -->
+<div class="mb-lg bg-surface-container-low rounded-xl p-md border border-outline-variant/30">
+<div class="flex justify-between items-center mb-sm">
+<span class="text-label-md font-label-md text-on-surface font-semibold uppercase tracking-wider">Submission Progress</span>
+<span class="text-label-md font-label-md text-primary font-bold">Step 1 of 2</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full transition-all duration-700 ease-out" id="main-progress" style="width: 50%;"></div>
+</div>
+</div>
+<!-- Drag & Drop Area -->
+<div class="relative border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-lowest p-xl text-center transition-all duration-200 group hover:border-primary cursor-pointer mb-lg" id="drop-zone">
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 bg-primary-fixed/30 rounded-full flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl">cloud_upload</span>
+</div>
+<h3 class="text-title-lg font-title-lg text-on-surface mb-xs">Browse Files</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Drag and drop your assignment files here, or click to browse</p>
+<p class="text-label-md font-label-md text-outline mt-sm">Maximum file size: 50MB (PDF, ZIP, DOCX)</p>
+</div>
+<input class="absolute inset-0 opacity-0 cursor-pointer" id="file-input" multiple="" type="file"/>
+</div>
+<!-- File List Section -->
+<section class="space-y-md mb-xl" id="file-list">
+<h4 class="text-label-md font-label-md text-on-surface-variant font-bold uppercase tracking-widest px-xs">Selected Files</h4>
+<!-- File Item 1 (Uploading State) -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-md flex flex-col gap-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">description</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">algorithm_analysis.pdf</p>
+<p class="text-label-md font-label-md text-on-surface-variant">4.2 MB • Uploading...</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">close</button>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full transition-all duration-300" style="width: 65%;"></div>
+</div>
+</div>
+<!-- File Item 2 (Ready State) -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-md flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">folder_zip</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">source_code_v2.zip</p>
+<p class="text-label-md font-label-md text-on-surface-variant">12.8 MB • Ready to submit</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">delete</button>
+</div>
+</div>
+</section>
+<!-- Action Area -->
+<div class="flex flex-col gap-md sm:flex-row sm:items-center sm:justify-end">
+<button class="px-xl py-md border-1.5 border-primary text-primary rounded-full font-semibold text-body-md hover:bg-primary/5 transition-all active:scale-95">
+                Save Draft
+            </button>
+<button class="px-xl py-md bg-primary text-white rounded-full font-semibold text-body-md shadow-lg hover:shadow-xl hover:bg-primary/90 transition-all active:scale-95 flex items-center justify-center gap-sm" id="submit-btn" type="button">
+                Submit Assignment
+                <span class="material-symbols-outlined text-xl">send</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar (Hidden on desktop as per rules) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe-margin bg-surface/80 backdrop-blur-xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container transition-colors rounded-xl">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-4 py-1.5 scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="text-label-md font-label-md">Tasks</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container transition-colors rounded-xl">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-label-md font-label-md">Alerts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container transition-colors rounded-xl">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</div>
+</nav>
+<!-- Success Toast (Hidden by default) -->
+<div class="fixed bottom-margin-safe left-1/2 -translate-x-1/2 z-[100] bg-inverse-surface text-inverse-on-surface px-lg py-md rounded-xl shadow-2xl flex items-center gap-md transition-all duration-500 translate-y-32 opacity-0" id="success-toast">
+<span class="material-symbols-outlined text-green-400">check_circle</span>
+<span class="text-body-md font-body-md">Assignment submitted successfully!</span>
+</div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+  // TODO: Put your actual Firebase credentials here!
+  const firebaseConfig = {
+ apiKey: "AIzaSyCkTovPGIzhhNAuBV4udzYFL7jTfoYfUiU",
+  authDomain: "theta-strata-501911-m5.firebaseapp.com",
+  projectId: "theta-strata-501911-m5",
+  storageBucket: "theta-strata-501911-m5.firebasestorage.app",
+  messagingSenderId: "354637087641",
+  appId: "1:354637087641:web:931ba047a4ab2916f20908",
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const storage = getStorage(app);
+
+  const dropZone = document.getElementById('drop-zone');
+  const fileInput = document.getElementById('file-input');
+  const fileList = document.getElementById('file-list');
+  const submitButton = document.getElementById('submit-btn');
+  let uploadQueue = [];
+
+  const formatSize = (bytes) => `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+
+  function addUploadRow(file) {
+    const row = document.createElement('div');
+    row.className = 'bg-surface-container-low border border-outline-variant rounded-xl p-md flex flex-col gap-sm';
+    row.innerHTML = `
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md min-w-0">
+          <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-primary">description</span>
+          </div>
+          <div class="min-w-0">
+            <p class="text-body-md font-body-md font-semibold text-on-surface truncate"></p>
+            <p class="text-label-md font-label-md text-on-surface-variant">Preparing upload...</p>
+          </div>
+        </div>
+      </div>
+      <div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+        <div class="bg-primary h-full transition-all duration-300" style="width: 0%"></div>
+      </div>`;
+    row.querySelector('p').textContent = file.name;
+    fileList.appendChild(row);
+    return row;
+  }
+
+  function uploadFile(file) {
+    const row = addUploadRow(file);
+    const status = row.querySelectorAll('p')[1];
+    const progress = row.querySelector('[style]');
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const storageRef = ref(storage, `assignments/${Date.now()}_${safeName}`);
+    const task = uploadBytesResumable(storageRef, file);
+
+    return new Promise((resolve, reject) => {
+      task.on('state_changed',
+        (snapshot) => {
+          const percent = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+          progress.style.width = `${percent}%`;
+          status.textContent = `${formatSize(file.size)} - Uploading ${percent}%`;
+        },
+        (error) => {
+          console.error('Firebase upload failed:', error);
+          status.textContent = `Upload failed: ${error.code || error.message}`;
+          row.classList.add('border-error');
+          reject(error);
+        },
+        async () => {
+          const url = await getDownloadURL(task.snapshot.ref);
+          progress.style.width = '100%';
+          status.textContent = `${formatSize(file.size)} - Uploaded to Firebase`;
+          row.dataset.downloadUrl = url;
+          resolve(url);
+        }
+      );
+    });
+  }
+
+  function startUploads(files) {
+    const validFiles = Array.from(files).filter((file) => file.size <= 50 * 1024 * 1024);
+    if (!validFiles.length) return;
+    uploadQueue = validFiles.map(uploadFile);
+    Promise.allSettled(uploadQueue).then(() => {
+      submitButton.disabled = false;
+    });
+  }
+
+  fileInput.addEventListener('change', (event) => startUploads(event.target.files));
+  dropZone.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    dropZone.classList.add('drag-over');
+  });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', (event) => {
+    event.preventDefault();
+    dropZone.classList.remove('drag-over');
+    startUploads(event.dataTransfer.files);
+  });
+
+  submitButton.addEventListener('click', async () => {
+    if (!uploadQueue.length) {
+      alert('Choose at least one file before submitting.');
+      return;
+    }
+    submitButton.disabled = true;
+    submitButton.textContent = 'Saving submission...';
+    const results = await Promise.allSettled(uploadQueue);
+    if (results.some((result) => result.status === 'rejected')) {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Submit Assignment';
+      alert('One or more uploads failed. Check the error shown beside the file.');
+      return;
+    }
+    window.location.href = '../submission_confirmation/code.html';
+  });
+</script>
+</body></html>

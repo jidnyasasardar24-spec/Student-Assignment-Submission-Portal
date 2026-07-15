@@ -1,0 +1,235 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Welcome to EduSubmit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#b4c5ff",
+                    "primary-fixed": "#dbe1ff",
+                    "surface": "#faf8ff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#c3c6d7",
+                    "primary-container": "#2563eb",
+                    "on-secondary-container": "#626567",
+                    "inverse-surface": "#2e3039",
+                    "tertiary-fixed": "#d3e4fe",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-secondary-fixed": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#0053db",
+                    "inverse-on-surface": "#f0f0fb",
+                    "on-tertiary-container": "#e9f0ff",
+                    "tertiary": "#46566c",
+                    "surface-bright": "#faf8ff",
+                    "secondary-fixed": "#e0e3e5",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#e0e3e5",
+                    "on-surface-variant": "#434655",
+                    "surface-dim": "#d9d9e5",
+                    "surface-container": "#ededf9",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-high": "#e7e7f3",
+                    "primary": "#004ac6",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-background": "#191b23",
+                    "inverse-primary": "#b4c5ff",
+                    "secondary-fixed-dim": "#c4c7c9",
+                    "on-surface": "#191b23",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f3f3fe",
+                    "secondary": "#5c5f61",
+                    "outline": "#737686",
+                    "on-secondary-fixed-variant": "#444749",
+                    "surface-variant": "#e1e2ed",
+                    "error-container": "#ffdad6",
+                    "background": "#faf8ff",
+                    "surface-container-highest": "#e1e2ed",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#eeefff",
+                    "tertiary-container": "#5e6e85",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "margin-safe": "20px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-md": ["Poppins"],
+                    "label-md": ["Poppins"],
+                    "headline-lg": ["Poppins"],
+                    "body-lg": ["Poppins"],
+                    "headline-lg-mobile": ["Poppins"],
+                    "headline-md": ["Poppins"],
+                    "title-lg": ["Poppins"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "26px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        /* Hide scrollbars but keep functionality */
+        body::-webkit-scrollbar { display: none; }
+        body { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- Background Decoration -->
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute top-1/2 -left-48 w-[30rem] h-[30rem] bg-tertiary-fixed/10 rounded-full blur-[100px]"></div>
+</div>
+<!-- Main Welcome Canvas -->
+<main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-margin-safe py-xl">
+<!-- Header Branding (Hidden on mobile scroll, anchored top) -->
+<header class="absolute top-0 left-0 w-full px-margin-safe py-md flex justify-center items-center">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<span class="text-title-lg font-title-lg font-bold text-primary">EduSubmit</span>
+</div>
+</header>
+<!-- Illustration Section -->
+<div class="w-full max-w-md mb-xl mt-xl">
+<div class="relative aspect-square flex items-center justify-center">
+<!-- Decorative Shapes -->
+<div class="absolute inset-0 bg-surface-container-low rounded-[40px] rotate-6 scale-95 opacity-50"></div>
+<div class="absolute inset-0 bg-surface-container-high rounded-[40px] -rotate-3 scale-95 opacity-80"></div>
+<!-- Main Illustration Card -->
+<div class="relative w-full h-full rounded-[40px] overflow-hidden shadow-xl border border-outline-variant/30 bg-white group transition-transform duration-500 hover:scale-[1.02]">
+<img class="w-full h-full object-cover" data-alt="A high-quality 3D digital illustration of diverse college students collaborating in a bright, modern library. One student is holding a sleek tablet showing a successful file upload progress bar, while others point at a laptop screen. The scene is bathed in soft, natural morning light with a clean white background. The aesthetic is professional and organized, featuring a palette of primary blue and soft gray accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX5zdDIdHXTXXz_0GETREo2D2-8-XuzAPdJ8qKLB17U-EWRUWhcy-CyVMLml64GCkvjnGdr6Msd2WPNd42rTASfkoQHbczOcMTI0PzF057Ac3wDqKkR84PBzwxDjLzzowjFT9nJoaU7oxaiTigpezKZ6PqbPIBwSK5meV8yuFAwAyNvHeKtHyfvkSXbEoSZElCe0ubCGXnZF6WH9tr21C3TKU_9q9qsbvbd11NypnEywf4Vs3pRW86DToklqZV8_jEFmmuGgUQw_9N">
+<!-- Floating UI elements for depth -->
+<div class="absolute top-6 right-6 glass-effect bg-white/70 p-3 rounded-2xl shadow-lg border border-white/40 animate-float" style="animation-delay: 0.5s;">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-green-500 text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-md font-label-md text-on-surface">Assignment Submitted</span>
+</div>
+</div>
+<div class="absolute bottom-10 left-6 glass-effect bg-white/70 p-3 rounded-2xl shadow-lg border border-white/40 animate-float" style="animation-delay: 1.5s;">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<span class="text-label-md font-label-md text-on-surface">Due: 2h 15m</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Section -->
+<div class="w-full max-w-lg text-center space-y-md">
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-surface tracking-tight">
+                Welcome to EduSubmit
+            </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-sm mx-auto">
+                The easiest way to manage, submit, and track your college assignments.
+            </p>
+</div>
+<!-- Action Section -->
+<div class="w-full max-w-sm mt-xl flex flex-col gap-md items-center">
+<!-- Primary Action -->
+<button class="w-full h-14 bg-primary text-white rounded-full font-label-md text-body-lg shadow-lg hover:shadow-primary/25 hover:bg-primary/90 active:scale-95 transition-all duration-200 flex items-center justify-center gap-sm" onclick="handleGetStarted(event)">
+                Get Started
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<!-- Secondary Action -->
+<a class="text-primary font-label-md text-body-md hover:underline underline-offset-4 transition-all" href="#">
+                Learn More
+            </a>
+</div>
+<!-- Micro-Value Points (Subtle) -->
+<div class="mt-xl pt-xl grid grid-cols-3 gap-md w-full max-w-md opacity-60">
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-primary-container">cloud_upload</span>
+<span class="text-[10px] uppercase tracking-wider font-bold">Fast Upload</span>
+</div>
+<div class="flex flex-col items-center gap-xs border-x border-outline-variant">
+<span class="material-symbols-outlined text-primary-container">notifications_active</span>
+<span class="text-[10px] uppercase tracking-wider font-bold">Reminders</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-primary-container">analytics</span>
+<span class="text-[10px] uppercase tracking-wider font-bold">Live Tracking</span>
+</div>
+</div>
+</main>
+<!-- Footer Decoration -->
+<footer class="absolute bottom-4 left-0 w-full text-center">
+<p class="text-[10px] text-outline font-label-md">© 2024 EduSubmit Systems. All rights reserved.</p>
+</footer>
+<script>
+        function handleGetStarted(event) {
+            // Simple visual feedback for interaction
+            const btn = event.currentTarget;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Setting up...';
+            
+            setTimeout(() => {
+                // In a real app, this would route to onboarding/login
+                window.location.href = 'stitch_edusubmit_portal/select_user_type/code.html';
+            }, 1500);
+        }
+
+        // Parallax effect for the illustration container
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            const illustrations = document.querySelectorAll('.animate-float');
+            
+            illustrations.forEach(el => {
+                el.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+        });
+    </script>
+</body></html>

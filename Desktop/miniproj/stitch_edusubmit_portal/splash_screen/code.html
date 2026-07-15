@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>EduSubmit | Welcome</title>
+<!-- Google Fonts: Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- TailWind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#b4c5ff",
+                    "primary-fixed": "#dbe1ff",
+                    "surface": "#faf8ff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#c3c6d7",
+                    "primary-container": "#2563eb",
+                    "on-secondary-container": "#626567",
+                    "inverse-surface": "#2e3039",
+                    "tertiary-fixed": "#d3e4fe",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-secondary-fixed": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#0053db",
+                    "inverse-on-surface": "#f0f0fb",
+                    "on-tertiary-container": "#e9f0ff",
+                    "tertiary": "#46566c",
+                    "surface-bright": "#faf8ff",
+                    "secondary-fixed": "#e0e3e5",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#e0e3e5",
+                    "on-surface-variant": "#434655",
+                    "surface-dim": "#d9d9e5",
+                    "surface-container": "#ededf9",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-high": "#e7e7f3",
+                    "primary": "#004ac6",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-background": "#191b23",
+                    "inverse-primary": "#b4c5ff",
+                    "secondary-fixed-dim": "#c4c7c9",
+                    "on-surface": "#191b23",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f3f3fe",
+                    "secondary": "#5c5f61",
+                    "outline": "#737686",
+                    "on-secondary-fixed-variant": "#444749",
+                    "surface-variant": "#e1e2ed",
+                    "error-container": "#ffdad6",
+                    "background": "#faf8ff",
+                    "surface-container-highest": "#e1e2ed",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#eeefff",
+                    "tertiary-container": "#5e6e85",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "margin-safe": "20px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-md": ["Poppins"],
+                    "label-md": ["Poppins"],
+                    "headline-lg": ["Poppins"],
+                    "body-lg": ["Poppins"],
+                    "headline-lg-mobile": ["Poppins"],
+                    "headline-md": ["Poppins"],
+                    "title-lg": ["Poppins"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "26px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Smooth floating animation for the logo */
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-animation {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        /* Subtle spin animation for the loader */
+        @keyframes loader-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-loader {
+            animation: loader-spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+        }
+
+        /* Entry transitions */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body-md overflow-hidden selection:bg-primary-fixed selection:text-on-primary-fixed h-screen w-full">
+<!-- Background Layer with Gradient & Abstract Atmospheric elements -->
+<div class="fixed inset-0 z-0">
+<!-- Main dynamic gradient background -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container to-primary-fixed-dim"></div>
+<!-- Decorative abstract blob 1 -->
+<div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary-fixed opacity-20 rounded-full blur-[80px]"></div>
+<!-- Decorative abstract blob 2 -->
+<div class="absolute bottom-[-5%] left-[-5%] w-[400px] h-[400px] bg-on-primary-container opacity-10 rounded-full blur-[60px]"></div>
+<!-- WebGL-style atmospheric shader (Placeholder) -->
+
+</div>
+<!-- Content Canvas -->
+<main class="relative z-10 flex flex-col items-center justify-center h-full px-margin-safe text-white">
+<!-- Brand Core Container -->
+<div class="flex flex-col items-center gap-md fade-in-up">
+<!-- Logo Aspect -->
+<div class="relative group">
+<!-- Outer Glow -->
+<div class="absolute inset-0 bg-white opacity-20 blur-2xl group-hover:opacity-30 transition-opacity duration-700 rounded-full"></div>
+<!-- Main Icon Container (Modern Material Shape) -->
+<div class="relative w-24 h-24 md:w-32 md:h-32 bg-white/90 rounded-[28px] shadow-2xl flex items-center justify-center float-animation overflow-hidden">
+<!-- Icon Layer -->
+<div class="relative flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-[48px] md:text-[64px] text-primary select-none" data-icon="school">school</span>
+<!-- Animated Submission Arrow -->
+<div class="absolute -bottom-1 -right-1 bg-primary text-white rounded-lg p-1 shadow-lg transform translate-x-2 translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-500">
+<span class="material-symbols-outlined text-[18px] md:text-[24px]" data-icon="publish">publish</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Typography Brand Anchor -->
+<div class="text-center mt-md">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-extrabold tracking-tight drop-shadow-sm select-none">
+                    EduSubmit
+                </h1>
+<p class="font-label-md text-label-md text-on-primary-container/80 tracking-widest mt-xs uppercase select-none">
+                    Excellence in Submission
+                </p>
+</div>
+</div>
+<!-- Footer / Loader Section -->
+<div class="absolute bottom-16 flex flex-col items-center gap-sm">
+<!-- Loading Indicator -->
+<div class="relative w-8 h-8">
+<!-- Spinner track -->
+<div class="absolute inset-0 border-4 border-white/20 rounded-full"></div>
+<!-- Animated spinner head -->
+<div class="absolute inset-0 border-4 border-white border-t-transparent rounded-full animate-loader"></div>
+</div>
+<!-- Contextual Status -->
+<div class="fade-in-up" style="animation-delay: 0.5s;">
+<p class="font-label-md text-label-md text-white/70 font-medium" id="loading-status">Preparing your workspace...</p>
+</div>
+</div>
+<!-- Semantic Background Image (Invisible, used for mood injection by parent) -->
+<div class="hidden">
+<img class="hidden" data-alt="A clean and inspiring educational workspace for a modern student, featuring a high-end minimalist desk, a sleek laptop with a glowing interface, and soft morning sunlight streaming through a window. The color palette is dominated by professional blues and clean whites, reflecting a dependable and organized academic atmosphere. The overall style is high-end digital photography with a shallow depth of field and soft bokeh effects." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDec-iX-oD5U5Cs1ltkjt6wa6hOCIb8IncrWb2hVIK5hJJcSY0iz1Nv4PeBkswOtke9Y8TSAVoGRvHnVaYYF06FoHMLQWZ4NVRHGno5CuTxdotrmmSY8j7_WA1B1x0wSj_hIk5n__duqLyhuEMpV7H3DC9Fvw9NU_G6T1XRmuxpV9ckcuDj1AD0dcvWcrPlRW1jJx8ZfzJg1-jMkBP0Esk6tNSYGY-L5GzDMwiXnujWm6TMGLE6nuTaZho4VH3lSg1G_5xCcQ09Zndb"/>
+</div>
+</main>
+<!-- Script for micro-interactions and loading simulation -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const statusText = document.getElementById('loading-status');
+            const messages = [
+                "Syncing assignments...",
+                "Optimizing dashboard...",
+                "Authenticating credentials...",
+                "Welcome back, Student."
+            ];
+            
+            let currentIdx = 0;
+            
+            // Cycle through status messages
+            const interval = setInterval(() => {
+                if (currentIdx < messages.length) {
+                    statusText.style.opacity = '0';
+                    setTimeout(() => {
+                        statusText.textContent = messages[currentIdx];
+                        statusText.style.opacity = '1';
+                        currentIdx++;
+                    }, 400);
+                } else {
+                    clearInterval(interval);
+                    // In a real app, this would trigger navigation to the dashboard
+                }
+            }, 1800);
+
+            // Subtle mouse parallax effect for the blobs
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth) - 0.5;
+                const y = (e.clientY / window.innerHeight) - 0.5;
+                
+                const blobs = document.querySelectorAll('.blur-full');
+                blobs.forEach((blob, index) => {
+                    const factor = (index + 1) * 20;
+                    blob.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+                });
+            });
+        });
+    </script>
+</body></html>
